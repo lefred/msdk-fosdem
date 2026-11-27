@@ -1,0 +1,42 @@
+name: Build and package mSDK extension
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  mariadb:
+    uses: lefred/mariadb-plugin-ci/.github/workflows/build-plugin-new.yml@748ebc960c2484fd90a7b13e008662e8a2ab7f8f # v1
+    permissions:
+      contents: write
+    with:
+      mariadb_versions: |
+        12.3
+        13.1
+      package_formats: tgz
+
+
+  mysql-sdk:
+    needs: mariadb
+    if: ${{ !cancelled() && (!startsWith(github.ref, 'refs/tags/v') || needs.mariadb.result == 'success') }}
+    uses: lefred/mysql-component-ci/.github/workflows/build-component.yml@d5e36407589ed55fa265c533e6ac3a106fcc98b2
+    permissions:
+      contents: write
+    with:
+      component_name: "fosdem"
+      component_directory: msdk_fosdem
+      build_target: component_fosdem
+      component_library: component_fosdem.so
+      mysql_versions: |
+        9.7.4
+        26.10.0
+      package_formats: tgz
+
+

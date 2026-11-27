@@ -1,0 +1,27 @@
+schema_version = 1
+
+[Extension]
+  Name = "fosdem"
+  Version = "0.1.0"
+  Description = "FOSDEM m-Ecosystem add-on"
+  License = "GPL-2.0-only"
+  Language = "cpp"
+
+[Targets]
+  mariadb = ["12.3", "13.1"]
+  mysql = ["9.7", "26.10"]
+
+[Build]
+  Standard = "c++17"
+
+[[Functions]]
+  Name = "HELLO_FOSDEM"
+  Implementation = "fosdem"
+  Returns = "STRING"
+  Arguments = []
+  Nullable = false
+  Deterministic = false
+
+[[status_variables]]
+name = "calls_total"
+type = "COUNTER"

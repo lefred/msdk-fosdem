@@ -1,0 +1,10 @@
+# Entry point used by the opt-in GitHub Actions workflow.
+if(COMMAND MYSQL_ADD_COMPONENT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/mysql/package.cmake")
+  include(generated/mysql/package.cmake)
+  set(MSDK_PACKAGING_HANDLED TRUE)
+elseif(NOT MSDK_BACKEND AND (MSDK_MARIADB_PACKAGE OR DEFINED ENV{MARIADB_VERSION})
+    AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/mariadb/package.cmake")
+  project(msdk_foundry LANGUAGES CXX)
+  include(generated/mariadb/package.cmake)
+  set(MSDK_PACKAGING_HANDLED TRUE)
+endif()

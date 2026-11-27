@@ -1,0 +1,6 @@
+[
+
+  {"sql": "SELECT HELLO_FOSDEM()", "want": "Hello from mSDK!"},
+  {"sql": "SELECT HELLO_FOSDEM(1)", "error": "expected 0 arguments"}
+
+]
